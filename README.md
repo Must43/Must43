@@ -9,35 +9,34 @@ I work on **machine learning for automotive systems**: battery data, in-vehicle 
 
 ### 🔧 Tech stack
 
-**Languages & ML:** Python · PyTorch · Scikit-learn · XGBoost · NumPy · Pandas · OpenCV · C++ · MATLAB/Simulink · Simscape
-**Automotive:** CAN / LIN · Vector CANoe & CANalyzer · CAPL · ECUs · UDS, AUTOSAR & ISO 26262 (basics)
-**Simulation & robotics:** ROS · Gazebo · CARLA · ANSYS (thermo-electric)
+**Languages & ML:** Python · PyTorch · Scikit-learn · XGBoost · NumPy · Pandas · OpenCV · C++ · MATLAB/Simulink · Simscape<br>
+**Automotive:** CAN / LIN · Vector CANoe & CANalyzer · CAPL · ECUs · UDS, AUTOSAR & ISO 26262 (basics)<br>
+**Simulation & robotics:** ROS · Gazebo · CARLA · ANSYS (thermo-electric)<br>
 **Methods:** Regression · Random Forest · Isolation Forest · Reinforcement Learning (DQN, DDPG) · Feature engineering · Sensor calibration
 
 ---
 
-### 🚗 Selected projects
+### 🚗 Projects with code
 
-**CAN-Bus Anomaly Detection**
-Processed 1M+ CAN messages, engineered features and trained Isolation Forest and Random Forest models. ~94% detection accuracy and ~30% fewer false positives than a rule-based baseline.
+**[CAN-Bus Intrusion Detection](https://github.com/Must43/can-bus-anomaly-detection)** · Python, scikit-learn<br>
+Rule-based IDS vs. Isolation Forest vs. Random Forest on the HCRL Car-Hacking dataset (real vehicle, DoS and Fuzzy attacks). Timing rules learned from attack-free traffic reach F1 0.99 with ~0.1 % false positives. A supervised Random Forest is perfect on attacks it has seen but detects 0.1 % of an unseen attack type.
 
-**Battery Fast-Discharge Control with DQN** *(in collaboration with CARISSMA, THI)*
-Built a Simulink/Simscape battery model with a thermal sub-model, parameterised for a real 30 Ah cell, and trained a DQN agent to control discharge. ~23% shorter discharge time than the conventional lab procedure, with 100% thermal-safety compliance across 50 episodes.
+**[Battery SoC & Temperature ML](https://github.com/Must43/battery-soc-temperature-ml)** · Python, scikit-learn<br>
+SoC estimation and temperature-rise prediction on NASA Li-ion discharge data, evaluated on cells the model never saw (leave-one-battery-out). SoC RMSE 3.4 % (74 % lower than a voltage-only baseline); temperature-rise MAE 0.53 °C, R² 0.96.
 
-**Battery State-of-Charge Estimation**
-ML model on voltage, current and temperature (50,000+ data points). RMSE below 3%, ~25% better than a linear baseline.
+**[Lane-Departure Warning with Haptic Steering Wheel](https://github.com/Must43/lane-departure-warning)** · Python, OpenCV, Arduino<br>
+Based on my B.Sc. final project: classical lane detection (~230 FPS) with left/right departure warning sent to an Arduino that drives vibration motors in the steering wheel. Tested with simulated vehicle drift.
 
-**Battery Temperature Prediction**
-Predicted temperature rise during high-rate discharge from SoC, current and time. R² ≈ 0.87, MAE ≈ 1.5 °C.
+### 🔬 Other projects
 
-**Multi-Sensor Degradation Study (ROS)**
+**Battery Fast-Discharge Control with DQN** *(in collaboration with CARISSMA, THI)* · MATLAB/Simulink, Simscape<br>
+Built a Simulink/Simscape battery model with a thermal sub-model, parameterised for a real 30 Ah cell, and trained a DQN agent to control discharge. ~23 % shorter discharge time than the conventional lab procedure, with 100 % thermal-safety compliance across 50 episodes.
+
+**Multi-Sensor Degradation Study** · ROS<br>
 Integrated radar, LiDAR and camera in ROS, built the data-acquisition pipeline and analysed sensor degradation in adverse weather.
 
-**Radar Sensor De-Icing (ANSYS)**
+**Radar Sensor De-Icing** · ANSYS<br>
 Thermo-electric simulation of an SRR600 radar sensor: target de-icing in 90 s with max temperature below 85 °C.
-
-**Situation Awareness System for Automobiles** *(B.Sc. final project)*
-Real-time lane detection with Python and OpenCV, with Arduino-driven vibration motors in the steering wheel for haptic warnings. Built and tested as a physical prototype.
 
 ---
 
